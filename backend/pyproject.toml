@@ -6,7 +6,9 @@ requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.110",
     "uvicorn[standard]>=0.29",
-    "sqlmodel>=0.0.16",
+    # Tak: nyare sqlmodel (0.0.51) avvisar datum utan tidszon, och dem skriver
+    # appen i dag (t.ex. RiskScore.computed_at). Ta bort taket när de har tidszon.
+    "sqlmodel>=0.0.16,<0.0.43",
     "pydantic>=2.6",
     "numpy>=1.26",
 ]
